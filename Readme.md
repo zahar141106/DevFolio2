@@ -42,7 +42,7 @@ The project includes a Vue.js frontend and a Node.js backend with PostgreSQL sto
 
 ### Infrastructure
 - Neon PostgreSQL
-- Render (deployment)
+- Railway (deployment)
 
 ## Project Structure
 
