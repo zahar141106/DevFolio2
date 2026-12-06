@@ -2,15 +2,22 @@
 
 **DevFolio** is a web application for creating personalized developer portfolios using GitHub profile and repository data.
 
-The project includes a Vue.js frontend and a Node.js backend with PostgreSQL storage.
+Connect your GitHub account, synchronize your repositories, explore programming language statistics, and build a personal portfolio with customizable layouts and templates.
+
+## Live Demo
+
+- **Frontend:** https://devfolio2-production-f7d63b9b.up.railway.app
+- **Backend API:** https://devfolio2-production.up.railway.app
+- **API Health Check:** https://devfolio2-production.up.railway.app/health
 
 ## Features
 
-- User registration, authentication and email verification
-- GitHub OAuth integration
-- GitHub profile and repository data synchronization
+- User registration and authentication
+- Email verification
+- GitHub OAuth authentication
+- GitHub profile and repository synchronization
 - Programming language statistics
-- AI-powered repository analysis using OpenRouter
+- AI-assisted repository analysis using OpenRouter
 - Portfolio creation and customization
 - Multiple portfolio templates
 - Custom portfolio layouts with drag-and-drop editing
@@ -27,13 +34,13 @@ The project includes a Vue.js frontend and a Node.js backend with PostgreSQL sto
 - Pinia
 - Axios
 - Three.js
-- Tailwind CSS / Bootstrap (where used)
+- Tailwind CSS / Bootstrap
 
 ### Backend
 - Node.js
 - Express 5
 - PostgreSQL
-- JWT authentication
+- JWT
 - bcrypt
 - Nodemailer
 - GitHub API
@@ -42,8 +49,7 @@ The project includes a Vue.js frontend and a Node.js backend with PostgreSQL sto
 
 ### Infrastructure
 - Neon PostgreSQL
-- Railway (deployment)
-
+- Railway
 ## Project Structure
 
 ```text
@@ -75,14 +81,14 @@ DevFolio/
 │   └── .env.example
 │
 ├── .gitignore
-└── Readme.md
+└── README.md
 ```
 
 ## Requirements
 
 - Node.js 20.19+ or 22.12+
 - npm
-- PostgreSQL database (local PostgreSQL or Neon)
+- PostgreSQL database
 - Git
 
 ## Getting Started
@@ -90,21 +96,19 @@ DevFolio/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd DevFolio
+git clone https://github.com/zahar141106/DevFolio2.git
+cd DevFolio2
 ```
 
-### 2. Configure the database
+### 2. Set up the database
 
-Create a PostgreSQL database.
+Create a PostgreSQL database using a local PostgreSQL installation or a hosted provider such as Neon.
 
-For a new database, execute the SQL schema from:
+Execute the SQL schema:
 
 ```text
 backend/schema.sql
 ```
-
-You can use a local PostgreSQL installation or a hosted PostgreSQL provider such as Neon.
 
 ### 3. Configure the backend
 
@@ -113,49 +117,54 @@ cd backend
 npm install
 ```
 
-Create your environment file:
+Create a `.env` file using the example configuration:
 
 ```bash
 copy .env.example .env
 ```
 
-Configure the variables in `backend/.env`:
+Configure the required environment variables:
 
 | Variable | Description |
 |---|---|
-| PORT | Backend server port |
-| APP_NAME | Application name |
-| BACKEND_URL | Public backend URL |
-| FRONTEND_URL | Frontend URL |
-| DB_HOST | PostgreSQL host |
-| DB_PORT | PostgreSQL port |
-| DB_USER | Database username |
-| DB_PASSWORD | Database password |
-| DB_NAME | Database name |
-| JWT_SECRET | Secret used to sign JWT tokens |
-| GITHUB_CLIENT_ID | GitHub OAuth application ID |
-| GITHUB_CLIENT_SECRET | GitHub OAuth application secret |
-| EMAIL_SERVICE | Email provider, for example gmail |
-| EMAIL_USER | Email account |
-| EMAIL_PASS | Email app password or SMTP password |
-| EMAIL_FROM | Sender name and address |
-| OPENROUTER_API_KEY | OpenRouter API key |
-| OPENROUTER_BASE_URL | OpenRouter API endpoint |
-| GITHUB_MAX_REPOS | Maximum number of repositories to process |
-| GITHUB_README_CHARS | Maximum README characters to analyze |
+| `PORT` | Backend server port |
+| `APP_NAME` | Application name |
+| `BACKEND_URL` | Backend URL |
+| `FRONTEND_URL` | Frontend URL |
+| `DB_HOST` | PostgreSQL host |
+| `DB_PORT` | PostgreSQL port |
+| `DB_USER` | Database username |
+| `DB_PASSWORD` | Database password |
+| `DB_NAME` | Database name |
+| `JWT_SECRET` | JWT signing secret |
+| `GITHUB_CLIENT_ID` | GitHub OAuth Client ID |
+| `GITHUB_CLIENT_SECRET` | GitHub OAuth Client Secret |
+| `EMAIL_SERVICE` | Email provider |
+| `EMAIL_USER` | Email account |
+| `EMAIL_PASS` | Email app password or SMTP password |
+| `EMAIL_FROM` | Sender name and address |
+| `EMAIL_HOST` | SMTP server host, if applicable |
+| `EMAIL_PORT` | SMTP server port, if applicable |
+| `EMAIL_SECURE` | SMTP TLS configuration |
+| `OPENROUTER_API_KEY` | OpenRouter API key |
+| `OPENROUTER_BASE_URL` | OpenRouter API endpoint |
+| `GITHUB_MAX_REPOS` | Maximum repositories to process |
+| `GITHUB_README_CHARS` | Maximum README characters to analyze |
 
-For local development, the default URLs are:
+For local development, use:
 
 ```env
 BACKEND_URL=http://localhost:3000
 FRONTEND_URL=http://localhost:5173
 ```
 
+Refer to `backend/.env.example` for the complete configuration.
+
 ### 4. Configure GitHub OAuth
 
-Create a GitHub OAuth App in GitHub Developer Settings.
+Create a GitHub OAuth App in [GitHub Developer Settings](https://github.com/settings/developers).
 
-For local development, set the Authorization callback URL to:
+For local development, configure the callback URL:
 
 ```text
 http://localhost:3000/api/auth/github/callback
@@ -165,29 +174,21 @@ Add the generated Client ID and Client Secret to `backend/.env`.
 
 ### 5. Configure email
 
-Email verification requires valid email credentials.
+Email verification requires valid SMTP credentials.
 
-For Gmail, use an App Password rather than your regular Google account password.
+For Gmail, use a Google App Password instead of your regular account password.
 
-Alternatively, configure a custom SMTP server using:
-
-```env
-EMAIL_HOST=smtp.example.com
-EMAIL_PORT=587
-EMAIL_SECURE=false
-EMAIL_USER=your_email
-EMAIL_PASS=your_password
-```
+Alternatively, configure another SMTP provider using the corresponding environment variables.
 
 ### 6. Configure OpenRouter
 
-Create an API key in OpenRouter and add it to:
+Create an API key at [OpenRouter](https://openrouter.ai/) and add it to `backend/.env`:
 
 ```env
 OPENROUTER_API_KEY=your_openrouter_api_key
 ```
 
-AI analysis features require a valid API key.
+AI repository analysis requires a valid API key and access to a supported model.
 
 ### 7. Start the backend
 
@@ -215,7 +216,7 @@ For development with automatic restarts:
 npm run dev
 ```
 
-### 8. Configure and start the frontend
+### 8. Start the frontend
 
 Open another terminal:
 
@@ -251,13 +252,13 @@ cd frontend
 npm run build
 ```
 
-The production files will be generated in:
+The generated production files will be located in:
 
 ```text
 frontend/dist/
 ```
 
-To preview the production build locally:
+Preview the production build locally:
 
 ```bash
 npm run preview
@@ -265,58 +266,64 @@ npm run preview
 
 ## Deployment
 
-The application can be deployed using Render and Neon.
+DevFolio is deployed using **Railway** and **Neon PostgreSQL**.
 
-### Backend — Render Web Service
+### Backend — Railway
 
-- Root Directory: `backend`
-- Build Command: `npm install`
-- Start Command: `npm start`
+Configure the backend service:
 
-Configure the backend environment variables in Render.
+| Setting | Value |
+|---|---|
+| Root Directory | `backend` |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Health Check Path | `/health` |
 
-Set:
+Set the required backend environment variables in Railway.
 
-```env
-BACKEND_URL=https://YOUR-BACKEND.onrender.com
-FRONTEND_URL=https://YOUR-FRONTEND.onrender.com
-```
-
-Use the connection details from your Neon PostgreSQL project for the `DB_*` variables.
-
-### Frontend — Render Static Site
-
-- Root Directory: `frontend`
-- Build Command: `npm install && npm run build`
-- Publish Directory: `dist`
-
-Set the environment variable:
+Production URLs:
 
 ```env
-VITE_API_URL=https://YOUR-BACKEND.onrender.com/api
+BACKEND_URL=https://devfolio2-production.up.railway.app
+FRONTEND_URL=https://devfolio2-production-f7d63b9b.up.railway.app
 ```
 
-Replace the example URLs with the actual service URLs.
+Configure the `DB_*` variables using your Neon PostgreSQL connection details.
+
+### Frontend — Railway
+
+Configure the frontend service:
+
+| Setting | Value |
+|---|---|
+| Root Directory | `frontend` |
+| Build Command | `npm run build` |
+| Start Command | `npm run preview -- --host 0.0.0.0 --port $PORT` |
+
+Set the frontend environment variable:
+
+```env
+VITE_API_URL=https://devfolio2-production.up.railway.app/api
+```
 
 ### GitHub OAuth in production
 
-Update the GitHub OAuth App Authorization callback URL to:
+Update the GitHub OAuth App callback URL:
 
 ```text
-https://YOUR-BACKEND.onrender.com/api/auth/github/callback
+https://devfolio2-production.up.railway.app/api/auth/github/callback
 ```
 
-Make sure the backend `FRONTEND_URL` and `BACKEND_URL` match the deployed services.
+Make sure the backend URLs and CORS configuration match the deployed frontend and backend domains.
 
-**Note:** Render's ephemeral filesystem does not guarantee persistence of uploaded files. A persistent storage solution is needed to retain user-uploaded avatars across deployments and restarts.
-
-## Important Security Notes
+## Security
 
 - Never commit `.env` files or API credentials.
 - Keep GitHub OAuth Client Secrets and JWT secrets private.
-- Do not expose the OpenRouter API key in frontend code.
+- Never expose the OpenRouter API key in frontend code.
 - Use HTTPS in production.
-- Configure production CORS origins correctly.
+- Configure CORS to allow only trusted origins.
+- Use secure passwords for database and SMTP access.
 
 ## Useful Commands
 
@@ -341,4 +348,4 @@ npm run preview
 
 ## License
 
-Add a license before distributing or reusing this project.
+No license has been specified yet.
